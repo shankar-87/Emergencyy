@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency SOS</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#ff3e3e,#ff7b7b,#ffb3b3);
+background-size:300% 300%;
+animation:bgmove 10s infinite alternate;
+color:white;
+text-align:center;
+}
+
+@keyframes bgmove{
+0%{background-position:left}
+100%{background-position:right}
+}
+
+h1{
+margin-bottom:20px;
+text-shadow:0 0 10px white;
+}
+
+.container{
+width:90%;
+max-width:400px;
+}
+
+.sos{
+width:200px;
+height:200px;
+border-radius:50%;
+background:red;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:40px;
+font-weight:bold;
+margin:20px auto;
+box-shadow:0 0 30px red;
+animation:pulse 1.5s infinite;
+cursor:pointer;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.1)}
+100%{transform:scale(1)}
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.ambulance{background:#ff006e;color:white;}
+.police{background:#3a86ff;color:white;}
+.fire{background:#fb5607;color:white;}
+.hospital{background:#06d6a0;color:white;}
+.locationbtn{background:#8338ec;color:white;}
+
+.location{
+margin-top:10px;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🚨 Emergency SOS</h1>
+
+<div class="container">
+
+<div class="sos" onclick="activateSOS()">SOS</div>
+
+<button class="ambulance" onclick="callNumber(108)">🚑 Call Ambulance</button>
+
+<button class="police" onclick="callNumber(100)">👮 Call Police</button>
+
+<button class="fire" onclick="callNumber(101)">🔥 Call Fire Service</button>
+
+<button class="hospital" onclick="openHospital()">🏥 Find Nearby Hospitals</button>
+
+<button class="locationbtn" onclick="getLocation()">📍 Get My Location</button>
+
+<p class="location" id="location"></p>
+
+</div>
+
+<script>
+
+function callNumber(num){
+window.location.href="tel:"+num;
+}
+
+function openHospital(){
+window.open("https://www.google.com/maps/search/hospitals+near+me");
+}
+
+function getLocation(){
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+let lat=position.coords.latitude;
+let lon=position.coords.longitude;
+
+document.getElementById("location").innerHTML=
+"Latitude: "+lat+"<br>Longitude: "+lon;
+
+});
+
+}else{
+alert("Location not supported");
+}
+
+}
+
+function activateSOS(){
+
+alert("SOS Activated! Sending your location.");
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+let lat=position.coords.latitude;
+let lon=position.coords.longitude;
+
+let mapLink="https://maps.google.com/?q="+lat+","+lon;
+
+let message="🚨 EMERGENCY! I need help. My location: "+mapLink;
+
+let whatsapp="https://wa.me/?text="+encodeURIComponent(message);
+
+window.open(whatsapp);
+
+});
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
